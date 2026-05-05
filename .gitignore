@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.env
+.env.*
+
+# Logs and runtime artifacts
+medicinal_plant_classifier/logs/
+medicinal_plant_classifier/uploads/
+*.log
+
+# Build/cache artifacts
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Frontend build artifacts
+medicinal_plant_classifier/web/node_modules/
+medicinal_plant_classifier/web/.next/
+node_modules/
+.next/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

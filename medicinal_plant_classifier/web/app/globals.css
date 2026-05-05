@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #040f09;
+  --rot: 360deg;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: #d6f5e3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(34, 185, 109, 0.4);
+  color: #f0faf4;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #040f09;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0a4428, #16894e);
+  border-radius: 5px;
+  border: 2px solid #040f09;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22b96d;
+}
+
+/* Reusable utility classes */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-md bg-surface-card border border-forest-800/40 rounded-2xl shadow-card;
+  }
+  .label {
+    @apply font-body uppercase tracking-[0.22em] text-[11px] font-medium text-forest-400;
+  }
+  .data {
+    @apply font-mono tabular-nums;
+  }
+  .display {
+    @apply font-display tracking-tight;
+  }
+  .nav-link {
+    @apply relative text-sm font-medium text-forest-200 hover:text-white transition-colors;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #22b96d, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+  .ghost-btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-forest-700/70 bg-transparent px-4 py-2 text-sm text-forest-200 transition-all hover:bg-forest-800/40 hover:border-forest-500/70 hover:shadow-glow hover:text-white;
+  }
+  .primary-btn {
+    @apply inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-forest-400 to-forest-600 px-5 py-2.5 text-sm font-semibold text-forest-900 transition-all hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(34,185,109,0.45)] active:scale-[0.99];
+  }
+}
+
+/* Bio-scan corner brackets */
+.scan-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #22b96d;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.scan-corner.tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 6px; }
+.scan-corner.tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 6px; }
+.scan-corner.bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 6px; }
+.scan-corner.br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 6px; }
+
+.scan-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #00ff88, #00ff88, transparent);
+  box-shadow: 0 0 20px #00ff88, 0 0 40px rgba(0, 255, 136, 0.4);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Leaf rain particle */
+.leaf-particle {
+  position: absolute;
+  top: -16px;
+  font-size: 14px;
+  pointer-events: none;
+  animation: leafFall var(--dur, 1.2s) ease-in forwards;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 0 4px rgba(34, 185, 109, 0.6));
+}
+
+/* Firefly background dots */
+.firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 232, 191, 0.95), transparent 70%);
+  pointer-events: none;
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(110deg, rgba(7, 46, 27, 0.4) 30%, rgba(34, 185, 109, 0.18) 50%, rgba(7, 46, 27, 0.4) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* Vertical timeline traveling dot */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #0f6338 12%, #0f6338 88%, transparent);
+  transform: translateX(-50%);
+}
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22b96d;
+  box-shadow: 0 0 12px #22b96d, 0 0 24px rgba(34, 185, 109, 0.4);
+  transform: translateX(-50%);
+  animation: travelDown 6s linear infinite;
+}
+
+/* Clip-reveal entrance */
+.clip-on-view {
+  clip-path: inset(0 100% 0 0);
+}
+.clip-on-view.in-view {
+  animation: clipReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Confidence bar fill */
+.bar-fill {
+  background: linear-gradient(90deg, #0f6338, #22b96d, #65d197);
+  box-shadow: 0 0 8px rgba(34, 185, 109, 0.35);
+}
+
+/* Soft animated grain — adds tactile texture under content */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hero floating leaf SVG accent */
+.hero-leaf {
+  position: absolute;
+  opacity: 0.18;
+  filter: blur(0.4px) drop-shadow(0 8px 20px rgba(34,185,109,0.25));
+}

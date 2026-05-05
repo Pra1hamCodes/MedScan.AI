@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.env
+.env.*
+
+# Logs and runtime artifacts
+logs/
+uploads/
+*.log
+
+# Build/cache artifacts
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Frontend build artifacts
+web/node_modules/
+web/.next/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
